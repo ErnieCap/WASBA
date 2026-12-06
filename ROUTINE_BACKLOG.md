@@ -5,6 +5,34 @@ TODO, IN PROGRESS, DONE, BLOCKED.
 The owner edits this file at the Tuesday check-in: add items, reorder them,
 or clear BLOCKED items by adding the missing information.
 
+### 5. Landing page: delete the "How ASB Guide has helped people" card — TODO
+
+**Owner decision — do exactly this. Do not reword, improve, shorten,
+move or replace the card, and do not override this item.** Item 4 asked
+for removal and was turned into an improvement instead; that was not
+what the owner wanted. The site is about to be shown to the owner's line
+manager, and the card makes outcome claims that cannot be substantiated,
+so it must go entirely.
+
+In `templates/landing.html`, delete the whole `<div class="card">` block
+that starts under the `<!-- ─── HOW IT HAS HELPED PEOPLE ─── -->` comment,
+plus the comment itself. That removes the heading "How ASB Guide has
+helped people", the "Real situations, anonymised…" subtitle and all three
+vignettes (social housing tenant North England, private renter Midlands,
+shared ownership family).
+
+- Put nothing in its place: no new testimonials, outcome stories,
+  case studies, statistics or "coming soon" text.
+- The card before it and the section after it should sit together with
+  the normal card spacing.
+- Remove anything that only existed for this card (anchors, nav links,
+  CSS, JS, tests). Leave shared styles alone.
+- Check the landing page still renders cleanly on mobile and desktop.
+- Done means: `grep -ri "helped people" templates/` returns nothing.
+- In `PROGRESS_LOG.md`, note the removal. If you spot other claims about
+  results or outcomes elsewhere on the site, list them there for the
+  owner to review — do not change them.
+
 ### 4. Landing page: outcome stories — DONE (PR #16)
 
 The Monday prep session (2 December 2026) overrode the removal with an
