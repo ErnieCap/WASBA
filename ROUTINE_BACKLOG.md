@@ -5,7 +5,7 @@ TODO, IN PROGRESS, DONE, BLOCKED.
 The owner edits this file at the Tuesday check-in: add items, reorder them,
 or clear BLOCKED items by adding the missing information.
 
-### 5. Landing page: delete the "How ASB Guide has helped people" card — TODO
+### 5. Landing page: delete the "How ASB Guide has helped people" card — DONE (PR #18)
 
 **Owner decision — do exactly this. Do not reword, improve, shorten,
 move or replace the card, and do not override this item.** Item 4 asked

@@ -4,6 +4,29 @@ Entries added by the Tuesday routine. Most recent first.
 
 ---
 
+## 2026-12-09 — Backlog item 5: Delete "How ASB Guide has helped people" card
+
+**Branch:** backlog/delete-helped-people-card-exec
+
+Removed the entire `<!-- ─── HOW IT HAS HELPED PEOPLE ─── -->` comment and its
+`<div class="card">` block from `templates/landing.html`. The block contained the
+heading "How ASB Guide has helped people", the "Real situations, anonymised…"
+subtitle, and three vignettes (social housing tenant North England; private renter
+Midlands; shared ownership family).
+
+Nothing was put in its place. The "How the assessment works" card and the "Trust
+signals" card now sit together with normal card spacing.
+
+`grep -ri "helped people" templates/` returns nothing. ✅
+
+No shared styles, anchors, or JS existed solely for this card — nothing else removed.
+
+**Other outcome claims noted for owner review:**
+- `templates/terms-of-service.html:250` — liability disclaimer mentioning "outcome of an ASB case". This is a protective disclaimer, not an outcome claim; noted for completeness.
+- `templates/asb/result.html:166` — "covering letter you can send as-is to your landlord, council, or housing officer." Functional description of the letter tool output. Not an outcome claim.
+
+---
+
 ## 2026-11-24 — Backlog item 3: ASB tools continuation (Respect Orders + test fixtures)
 
 **Branch:** feat/asb-tools-continuation
