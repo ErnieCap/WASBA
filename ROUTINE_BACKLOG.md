@@ -5,6 +5,56 @@ TODO, IN PROGRESS, DONE, BLOCKED.
 The owner edits this file at the Tuesday check-in: add items, reorder them,
 or clear BLOCKED items by adding the missing information.
 
+### 6. Landing page: research professional service sites and write recommendations — TODO
+
+**Research and write-up only. Do not change any site code in this item.**
+The owner will choose which recommendations to turn into later backlog
+items. The aim is a landing page that looks and reads like a credible
+professional service, while the vector database is being built.
+
+Create `docs/landing-page-recommendations.md` with:
+
+1. **Current page review.** Go through `templates/landing.html` (sections:
+   hero/case input, how to use, how the assessment works, trust signals,
+   the section after it, disclaimer) and `templates/base.html` (header,
+   nav, footer) plus `static/css/`. For each, a few lines on what works
+   and what looks less professional.
+2. **Benchmark.** Look at 6–8 well-regarded UK professional or advice
+   service sites, for example Citizens Advice, Shelter, ASB Help, Resolve,
+   GOV.UK service start pages, Which? and one or two professional firms
+   (solicitors or consultancies). For each, note the specific elements
+   that make it feel trustworthy and easy to use: hero and headline,
+   calls to action, navigation, typography and spacing, colour, trust
+   signals (credentials, who is behind it, data/privacy statements),
+   accessibility, mobile layout and footer. Link each site. If web access
+   is not available in this run, say so at the top of the document and
+   base the benchmark on well-established UK service-design practice
+   (GOV.UK Design System, WCAG 2.2), labelled as such.
+3. **Recommendations.** A numbered, prioritised list (aim for 10–15).
+   Each one gives: what to change, which section/file it affects, why
+   (which benchmark site or principle it comes from), effort (S/M/L),
+   and whether it needs content from the owner.
+4. **Suggested backlog items.** The top 3–5 recommendations written up
+   as draft backlog entries in this file's usual format, ready for the
+   owner to copy in. Do not add them to `ROUTINE_BACKLOG.md` yourself.
+
+Constraints for every recommendation:
+- No testimonials, outcome stories, user numbers, ratings or other claims
+  that cannot be substantiated (see items 4–5). Trust should come from
+  who is behind the site, how the assessment works, and clear privacy
+  and data handling.
+- Keep the paste-a-case tool as the first thing users see.
+- Keep the voice of an experienced housing professional, not a generic
+  tech or AI product. Avoid "AI-powered" style marketing language.
+- Learn from other sites' patterns; do not copy their text, logos,
+  images or branding.
+- Anything that needs the owner's own words (bio, credentials, contact
+  details) is marked as needing owner input. Do not invent it.
+
+Done means: `docs/landing-page-recommendations.md` exists with all four
+parts, no files under `templates/` or `static/` have changed, and
+`PROGRESS_LOG.md` notes the document was produced.
+
 ### 5. Landing page: delete the "How ASB Guide has helped people" card — DONE (PR #18)
 
 **Owner decision — do exactly this. Do not reword, improve, shorten,
