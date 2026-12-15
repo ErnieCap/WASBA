@@ -5,24 +5,83 @@ TODO, IN PROGRESS, DONE, BLOCKED.
 The owner edits this file at the Tuesday check-in: add items, reorder them,
 or clear BLOCKED items by adding the missing information.
 
+### 6. Landing page: prepare for the knowledge base (practitioner approach vs general AI) — TODO
 
+**Do exactly what this item says. Do not add testimonials, outcome
+stories, case studies, user numbers or ratings anywhere** (see items 4
+and 5). Keep the paste-a-case box as the first thing users see, and do
+not change the risk assessment logic, the form fields or the results page.
 
-Constraints for every recommendation:
-- No testimonials, outcome stories, user numbers, ratings or other claims
-  that cannot be substantiated (see items 4–5). Trust should come from
-  who is behind the site, how the assessment works, and clear privacy
-  and data handling.
-- Keep the paste-a-case tool as the first thing users see.
-- Keep the voice of an experienced housing professional, not a generic
-  tech or AI product. Avoid "AI-powered" style marketing language.
-- Learn from other sites' patterns; do not copy their text, logos,
-  images or branding.
-- Anything that needs the owner's own words (bio, credentials, contact
-  details) is marked as needing owner input. Do not invent it.
+**Background.** The owner is building a knowledge base (a vector database)
+from his own documents gathered over his career in ASB casework:
+policies, procedures, legislation, guidance and case summaries. When it
+is finished, advice on asbguide.com will be drawn from it, so the site
+will reflect his approach to handling ASB cases. It is **not live yet**.
+This item shapes the landing page so it is ready, and so it explains
+clearly why entering a case here is different from asking a
+general-purpose AI chatbot. The page must stay truthful about what works
+today.
 
-Done means: `docs/landing-page-recommendations.md` exists with all four
-parts, no files under `templates/` or `static/` have changed, and
-`PROGRESS_LOG.md` notes the document was produced.
+**1. Add a switch for the knowledge base.**
+Add a single setting, `KNOWLEDGE_BASE_LIVE`, read from an environment
+variable and defaulting to off (False). Pass it to the templates. Later
+the owner turns it on in Render when the database is in place; no code
+change should be needed then.
+
+**2. New section: "Why not just ask an AI chatbot?"**
+In `templates/landing.html`, add a new card directly after the
+`HOW THE ASSESSMENT WORKS` card, with its own comment marker
+`<!-- ─── PRACTITIONER APPROACH vs GENERAL AI ─── -->` and anchor id
+`practitioner-approach`. Present it as a simple two-column comparison
+(a table or two side-by-side cards that stack on mobile), with about
+four rows:
+
+| | General AI chatbot | ASB Guide |
+|---|---|---|
+| Where answers come from | General text from across the internet | A structured risk framework built from frontline ASB practice |
+| Risk level | Can change each time you ask | Same facts give the same risk level, every time |
+| Showing its working | Rarely explains how it decided | Shows which factors were found and how the risk level was reached |
+| Advice | Generic, not tied to UK housing practice | Next steps based on how an experienced ASB officer handles cases |
+
+Wording can be polished, but keep to these points. Keep it factual and
+respectful: no named products (ChatGPT etc.), no claims that chatbots
+are wrong or dangerous, just the difference in approach.
+
+**3. Knowledge-base wording behind the switch.**
+Inside the new card, add one short paragraph whose text depends on
+`KNOWLEDGE_BASE_LIVE`:
+- **Off (now):** say a knowledge base drawn from the owner's own ASB
+  casework documents is being built, and that once it is ready, the
+  advice will draw on it. Use "being built" or "in development" — never
+  imply it is already in use.
+- **On (later):** say the advice is drawn from that knowledge base of
+  the owner's casework documents.
+Do not state numbers of documents or cases. For length of experience,
+say **twenty years** (owner confirmed). Mark anything else that needs the
+owner's own words as `<!-- OWNER: ... -->` rather than inventing it.
+
+**4. Tidy related wording.**
+- Hero sub-text (under "What's been happening?"): adjust lightly so it
+  says the assessment follows an experienced practitioner's approach.
+  Keep it to two sentences; keep the heading and button text.
+- "Who's behind this": the line "This is not a general-purpose AI
+  product…" now duplicates the new section. Shorten it to one sentence
+  that points to the new section (link to `#practitioner-approach`).
+- Update length of experience to **twenty years** everywhere (owner
+  confirmed): "nineteen years" in the "Who's behind this" section of
+  `templates/landing.html`, and "19 years of frontline ASB experience"
+  in the footer of `templates/base.html` becomes "20 years…".
+- Do not add "AI-powered" style marketing language anywhere.
+
+**Checks**
+- With `KNOWLEDGE_BASE_LIVE` off and on, the page renders cleanly on
+  mobile and desktop, and only the matching paragraph shows.
+- Add a simple test that the landing page loads in both states and that
+  the "being built" wording appears only when the switch is off.
+- `grep -ri "helped people" templates/` still returns nothing.
+- `grep -rniE "nineteen|19 years" templates/` returns nothing.
+- Note the change in `PROGRESS_LOG.md`, including how to turn the switch
+  on in Render.
 
 ### 5. Landing page: delete the "How ASB Guide has helped people" card — DONE (PR #18)
 
