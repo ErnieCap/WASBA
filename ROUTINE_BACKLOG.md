@@ -57,9 +57,8 @@ Inside the new card, add one short paragraph whose text depends on
 - **On (later):** say the advice is drawn from that knowledge base of
   the owner's casework documents.
 Do not state numbers of documents or cases. For length of experience,
-use the same wording as the "Who's behind this" section (nineteen years)
-so the page is consistent. Mark anything else that needs the owner's own
-words as `<!-- OWNER: ... -->` rather than inventing it.
+say **twenty years** (owner confirmed). Mark anything else that needs the
+owner's own words as `<!-- OWNER: ... -->` rather than inventing it.
 
 **4. Tidy related wording.**
 - Hero sub-text (under "What's been happening?"): adjust lightly so it
@@ -68,6 +67,10 @@ words as `<!-- OWNER: ... -->` rather than inventing it.
 - "Who's behind this": the line "This is not a general-purpose AI
   product…" now duplicates the new section. Shorten it to one sentence
   that points to the new section (link to `#practitioner-approach`).
+- Update length of experience to **twenty years** everywhere (owner
+  confirmed): "nineteen years" in the "Who's behind this" section of
+  `templates/landing.html`, and "19 years of frontline ASB experience"
+  in the footer of `templates/base.html` becomes "20 years…".
 - Do not add "AI-powered" style marketing language anywhere.
 
 **Checks**
@@ -76,6 +79,7 @@ words as `<!-- OWNER: ... -->` rather than inventing it.
 - Add a simple test that the landing page loads in both states and that
   the "being built" wording appears only when the switch is off.
 - `grep -ri "helped people" templates/` still returns nothing.
+- `grep -rniE "nineteen|19 years" templates/` returns nothing.
 - Note the change in `PROGRESS_LOG.md`, including how to turn the switch
   on in Render.
 
