@@ -4,6 +4,41 @@ Entries added by the Tuesday routine. Most recent first.
 
 ---
 
+## 2026-12-29 — Backlog item 6: Landing page prepared for the knowledge base
+
+**Branch:** backlog/knowledge-base-landing
+
+- `app.py`: new `KNOWLEDGE_BASE_LIVE` setting read from the environment (default off;
+  "1/true/yes/on" turn it on), passed to all templates via a context processor.
+- `templates/landing.html`: new "Why not just ask an AI chatbot?" card (id
+  `practitioner-approach`) straight after "How the assessment works", with the
+  four-row comparison table (scrolls sideways on narrow screens rather than stacking).
+  One paragraph switches on `KNOWLEDGE_BASE_LIVE`: "being built" when off, "drawn from
+  a knowledge base" when on. No document or case numbers.
+- Hero sub-text reworded (two sentences, mentions an experienced practitioner's approach).
+- "Who's behind this": the general-purpose-AI line is now one sentence linking to
+  `#practitioner-approach`. "nineteen years" -> "twenty years"; footer in `base.html`
+  "19 years" -> "20 years".
+- `tests/test_landing.py` (new): page loads with switch off and on, and the "being built"
+  wording shows only when off. All 3 tests pass. `grep` checks for "helped people",
+  "nineteen" and "19 years" in `templates/` return nothing.
+
+**To turn the switch on in Render:** Dashboard -> the asbguide service -> Environment ->
+add `KNOWLEDGE_BASE_LIVE` = `true` -> save (Render redeploys). Remove it or set `false`
+to turn it off. No code change needed.
+
+**Decisions made:**
+- Chose a table (allowed by the item) wrapped in `overflow-x:auto` instead of stacking
+  cards, to keep the wording exactly in rows. I did not do a visual check in a browser.
+- Added a hidden `<!-- OWNER: ... -->` comment in the "on" wording asking the owner to
+  check it when the database is ready. Used "the site owner's own" rather than first person.
+
+**BLOCKED:** none.
+
+**Suggested next items:** none queued; the backlog has no further TODOs.
+
+---
+
 ## 2026-12-09 — Backlog item 5: Delete "How ASB Guide has helped people" card
 
 **Branch:** backlog/delete-helped-people-card-exec

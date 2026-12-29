@@ -30,11 +30,27 @@ if USE_DB:
 else:
     print("DATABASE_URL not set — running in LOCAL DEV mode using in-memory storage.")
 
+# Switch for the knowledge base wording on the landing page. Off by default.
+# Turn on by setting KNOWLEDGE_BASE_LIVE=true in the Render environment.
+def _env_flag(name, default=False):
+    val = os.environ.get(name)
+    if val is None:
+        return default
+    return val.strip().lower() in ("1", "true", "yes", "on")
+
+
+KNOWLEDGE_BASE_LIVE = _env_flag("KNOWLEDGE_BASE_LIVE")
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-only-change-me")
 
 # On Render, TLS is terminated at the edge; ProxyFix makes _external URLs HTTPS.
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+
+
+@app.context_processor
+def inject_flags():
+    return {"KNOWLEDGE_BASE_LIVE": KNOWLEDGE_BASE_LIVE}
 
 
 @app.route("/", methods=["GET"])

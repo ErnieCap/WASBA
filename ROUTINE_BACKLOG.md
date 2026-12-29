@@ -5,7 +5,7 @@ TODO, IN PROGRESS, DONE, BLOCKED.
 The owner edits this file at the Tuesday check-in: add items, reorder them,
 or clear BLOCKED items by adding the missing information.
 
-### 6. Landing page: prepare for the knowledge base (practitioner approach vs general AI) — TODO
+### 6. Landing page: prepare for the knowledge base (practitioner approach vs general AI) — DONE (PR pending review)
 
 **Do exactly what this item says. Do not add testimonials, outcome
 stories, case studies, user numbers or ratings anywhere** (see items 4
