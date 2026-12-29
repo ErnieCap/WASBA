@@ -7,8 +7,9 @@
   <div class="hero">
     <h1>What's been happening?</h1>
     <p>
-      Describe the situation in plain language. The tool will identify the risk level,
-      flag any safeguarding concerns, and give you a clear set of next steps.
+      Describe the situation in plain language. The assessment follows the approach of an
+      experienced ASB practitioner: it identifies the risk level, flags any safeguarding
+      concerns, and gives you a clear set of next steps.
     </p>
 
     <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:flex-start; margin-top:20px;">
@@ -120,6 +121,57 @@
     </p>
   </div>
 
+  <!-- ─── PRACTITIONER APPROACH vs GENERAL AI ─── -->
+  <div class="card" id="practitioner-approach" style="margin-top:14px;">
+    <h2 style="margin:0 0 12px;">Why not just ask an AI chatbot?</h2>
+    <p style="margin:0 0 12px;">
+      A general-purpose AI chatbot and ASB Guide approach your case in different ways.
+    </p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:15px;">
+        <thead>
+          <tr>
+            <th style="text-align:left; padding:8px; border-bottom:2px solid var(--border, #ddd);"></th>
+            <th style="text-align:left; padding:8px; border-bottom:2px solid var(--border, #ddd);">General AI chatbot</th>
+            <th style="text-align:left; padding:8px; border-bottom:2px solid var(--border, #ddd);">ASB Guide</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" style="text-align:left; padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Where answers come from</th>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">General text from across the internet</td>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">A structured risk framework built from frontline ASB practice</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align:left; padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Risk level</th>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Can change each time you ask</td>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Same facts give the same risk level, every time</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align:left; padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Showing its working</th>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Rarely explains how it decided</td>
+            <td style="padding:8px; vertical-align:top; border-bottom:1px solid var(--border, #ddd);">Shows which factors were found and how the risk level was reached</td>
+          </tr>
+          <tr>
+            <th scope="row" style="text-align:left; padding:8px; vertical-align:top; ">Advice</th>
+            <td style="padding:8px; vertical-align:top; ">Generic, not tied to UK housing practice</td>
+            <td style="padding:8px; vertical-align:top; ">Next steps based on how an experienced ASB officer handles cases</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:12px 0 0;">
+      {% if KNOWLEDGE_BASE_LIVE %}
+      <!-- OWNER: check this wording once the knowledge base is in place. -->
+      The advice on this site is drawn from a knowledge base of the site owner's own
+      ASB casework documents.
+      {% else %}
+      A knowledge base drawn from the site owner's own ASB casework documents is
+      being built. Once it is ready, the advice will draw on it.
+      {% endif %}
+    </p>
+  </div>
+
   <!-- ─── TRUST SIGNALS ───────────────────────────────────────────────── -->
   <div class="card" style="margin-top:14px;">
     <p style="margin:0 0 8px; font-size:14px;">
@@ -154,15 +206,13 @@
       <div style="flex:1; min-width:220px;">
         <h2 style="margin:0 0 10px;">Who's behind this</h2>
         <p style="margin:0 0 10px;">
-          ASB Guide is built by an ASB officer with nineteen years of frontline
+          ASB Guide is built by an ASB officer with twenty years of frontline
           experience in social housing in Wales. That means managing cases,
           supervising housing teams, and developing the risk tools and practice
           approaches used across the sector.
         </p>
         <p style="margin:0;">
-          This is not a general-purpose AI product. It is a practitioner tool —
-          built to reflect what actually works in casework, not what looks good
-          on a product page.
+          See <a href="#practitioner-approach">how this differs from a general AI chatbot</a>.
         </p>
       </div>
 
